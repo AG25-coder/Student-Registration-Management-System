@@ -2,6 +2,17 @@
 
 A full-stack academic mini project to register, view, search, update and delete student records.
 
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Student Registration
+![Student Registration](screenshots/student-registration.png)
+
+### Student Records
+![Student Records](screenshots/student-records.png)
+
 ## Technology
 - Frontend: HTML5, CSS3, Vanilla JavaScript
 - Backend: Node.js, Express.js
