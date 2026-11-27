@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Registration Management System">
+    <title>Student Registration Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#dashboard">
+                <span class="brand-mark">SR</span>
+                <span class="brand-copy">
+                    <strong>StudentHub</strong>
+                    <small>Management portal</small>
+                </span>
+            </a>
+
+            <div class="sidebar-label">WORKSPACE</div>
+            <nav class="navbar" aria-label="Main navigation">
+                <a href="#dashboard" class="active"><span class="nav-icon">▦</span> Dashboard</a>
+                <a href="#registration"><span class="nav-icon">＋</span> Register Student</a>
+                <a href="#records"><span class="nav-icon">▤</span> Student Records</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-help">
+                    <span class="help-icon">?</span>
+                    <div>
+                        <strong>Student records</strong>
+                        <small>Manage your data in one place.</small>
+                    </div>
+                </div>
+                <span class="sidebar-caption">ACADEMIC MINI PROJECT</span>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div>
+                    <p class="topbar-kicker">STUDENT MANAGEMENT</p>
+                    <h1>Student Registration Management System</h1>
+                    <p class="topbar-subtitle">A simple and organized way to manage student information.</p>
+                </div>
+                <div class="topbar-badge"><span class="status-dot"></span> System workspace</div>
+            </header>
+
+            <div class="page-container">
+                <section class="welcome-row" id="dashboard" aria-label="Student statistics">
+                    <div>
+                        <span class="eyebrow">OVERVIEW</span>
+                        <h2>Dashboard</h2>
+                        <p class="section-description">Here is an overview of your registered students.</p>
+                    </div>
+                    <a class="quick-link" href="#registration">＋ Add a student</a>
+                </section>
+
+                <section class="dashboard-stats" aria-label="Student statistics">
+                    <article class="stat-card stat-total">
+                        <div class="stat-top"><span class="stat-label">Total students</span><span class="stat-icon">♧</span></div>
+                        <h3 id="totalStudents">0</h3>
+                        <p>All registered students</p>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span class="stat-label">Male students</span><span class="stat-icon icon-blue">♂</span></div>
+                        <h3 id="maleStudents">0</h3>
+                        <p>Registered male students</p>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span class="stat-label">Female students</span><span class="stat-icon icon-violet">♀</span></div>
+                        <h3 id="femaleStudents">0</h3>
+                        <p>Registered female students</p>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span class="stat-label">Other students</span><span class="stat-icon icon-teal">◎</span></div>
+                        <h3 id="otherStudents">0</h3>
+                        <p>Other gender entries</p>
+                    </article>
+                </section>
+
+                <section class="panel" id="registration">
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">STUDENT MANAGEMENT</span>
+                            <h2 id="formHeading">Student Registration</h2>
+                            <p class="section-description">Fill in the details to add a student to the database.</p>
+                        </div>
+                        <span class="panel-mark">01</span>
+                    </div>
+
+                    <form id="studentForm">
+                        <div class="form-section-title"><span>Personal information</span><i></i></div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">Full name <span>*</span></label>
+                                <input type="text" id="name" name="name" maxlength="100" placeholder="Enter student's full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dob">Date of birth</label>
+                                <input type="date" id="dob" name="dob">
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" name="gender">
+                                    <option value="">Select gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email address <span>*</span></label>
+                                <input type="email" id="email" name="email" maxlength="100" placeholder="name@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone number</label>
+                                <input type="tel" id="phone" name="phone" maxlength="15" placeholder="Enter phone number">
+                            </div>
+                            <div class="form-group">
+                                <label for="course">Course</label>
+                                <input type="text" id="course" name="course" maxlength="100" placeholder="e.g. BTech Information Technology">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="address">Address</label>
+                                <textarea id="address" name="address" rows="3" maxlength="255" placeholder="Enter student's address"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">Register Student <span>→</span></button>
+                            <button type="reset" class="btn btn-secondary" id="resetBtn">Clear Form</button>
+                            <button type="button" class="btn btn-secondary hidden" id="cancelEditBtn">Cancel Edit</button>
+                        </div>
+                        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+
+                <section class="panel records-panel" id="records">
+                    <div class="records-heading">
+                        <div>
+                            <span class="eyebrow">DATABASE</span>
+                            <h2>Student Records</h2>
+                            <p class="section-description">View, search, update and delete registered student information.</p>
+                        </div>
+                        <button type="button" class="btn btn-secondary refresh-button" id="refreshBtn"><span>↻</span> Refresh records</button>
+                    </div>
+
+                    <div class="records-toolbar">
+                        <div class="search-wrap">
+                            <span class="search-icon">⌕</span>
+                            <input type="search" id="searchInput" placeholder="Search by student ID or name..." aria-label="Search students">
+                        </div>
+                        <span id="recordCount">0 records</span>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Date of Birth</th>
+                                    <th>Gender</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Course</th>
+                                    <th>Address</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTableBody">
+                                <tr><td colspan="9" class="empty-state">Loading student records...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <footer class="page-footer">
+                    <span>StudentHub</span> · Student Registration Management System
+                    <span class="footer-note">Academic Mini Project</span>
+                </footer>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
